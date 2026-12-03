@@ -1,0 +1,19 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "lab": {
+        "type": "local",
+        "command": ["/home/ucab-spark1/agenteEnv/bin/python", "/home/ucab-spark1/agente/servidor_lab.py"],
+        "codemode": false,
+        "environment": {
+          "LAB_NAS": "/mnt/nas",
+          "CHUO_URL": "http://localhost:8090/v1"
+        }
+      }
+    }
+  },
+  "permissions": [
+    { "action": "lab_listar_archivos", "resource": "*", "effect": "ask" }
+  ]
+}
