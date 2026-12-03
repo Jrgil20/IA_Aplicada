@@ -1,6 +1,6 @@
 # Evaluación y Calidad: ¿Es Suficientemente Buena y Se Mantiene Así?
 
-> **Guía de evaluación.** Toda decisión de este playbook (nivel de modelo, ruteo, modelo más barato, caché) depende de medir la calidad en tu tarea. Ejemplo de este repo: `proyecto/evaluation/` puntúa salidas con una métrica basada en AST (CAS) y reporta intervalos de confianza bootstrap.
+> **Guía de evaluación.** Toda decisión de este playbook (nivel de modelo, ruteo, modelo más barato, caché) depende de medir la calidad en tu tarea. Ejemplo de este repo: `proyecto-personal/evaluation/` puntúa salidas con una métrica basada en AST (CAS) y reporta intervalos de confianza bootstrap.
 
 ---
 

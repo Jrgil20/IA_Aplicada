@@ -1,68 +1,81 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for agents working in this repository.
 
-> This file is the single source of truth: `CLAUDE.md`, `.cursorrules`, `.windsurfrules`, `.clinerules` and `GEMINI.md` are all symlinks to `AGENTS.md`. Edit `AGENTS.md`, never the links.
+> Source of truth: `CLAUDE.md`, `.cursorrules`, `.windsurfrules`, `.clinerules` and `GEMINI.md` are symlinks to this file. Edit `AGENTS.md`, never the links.
+
+## Start here
+
+- `python3 proyecto-personal/status.py` — zero-dependency dashboard: dataset split, GGUF, CLI wiring, latest attributed benchmark. It never opens SSH.
+- `proyecto-personal/CLAUDE.md` — authoritative guide for the personal project (full command matrix, hexagonal rules, dataset/training/evaluation constraints). `proyecto-personal/` has no `AGENTS.md`, so OpenCode falls back to `CLAUDE.md`; read it before changing the submodule.
+- `labs/labN/AGENTS.md` (labs 3–5) — per-lab rules (fixed "today" date, deliverable paths, forbidden actions). Read before running lab code.
+- `proyecto/` — actual course project; start with `proyecto/README.md` and `proyecto/docs/`. Don't apply the Edge Clean Copilot rules there.
+- `next-session.md` — completed handoff (marked DONE 2026-11-05); historical, don't restart that work.
+- `proyecto-personal/odd/tasks/` — in-flight feature specs and task logs; read the relevant one before resuming.
+
+## OpenCode specifics
+
+- Lab `opencode.json` files (`labs/lab3`, `labs/lab4`, `labs/lab5`) define permission denials, MCP servers and custom agents. OpenCode merges configs from the current directory up to the filesystem root, never downward, so they only apply when the session starts inside `labs/labN/`. Starting at the repo root silently skips them — including lab3's `.env` / `secretos/` read denials.
+- There is no root `opencode.json`. Project skills live in `.agents/skills/`; `.atl/` (generated skill registry) and `.claude/` are gitignored — don't commit them.
+- Nested instruction files load when their directory is explored; start a new session after editing one so the change applies.
+
+## Repo map
+
+Course repo for UCAB Applied Artificial Intelligence.
+
+- `docs/` — AI-first knowledge base: `playbook/` (product decisions, costs, privacy, hardening, evaluation, production), `dgx/`, `cuda/`, `qlora/`, plus model selection, cost routing, serving and prompt-caching guides.
+- `labs/` — seven labs: report `lab-0N.md` plus working dir `labN/` (`datos/`, `scripts/`, `salidas/`). Lab 3/4 gitignore `salidas/*`; lab 5 tracks html/json/md. Don't force-add ignored outputs.
+- `proyecto/` — actual course project: six-pillar integrator (docs in Spanish).
+- `proyecto-personal/` — separate repo (submodule): Edge Clean Copilot (personal project).
+- `experiments/` — tracked side experiments (parallel LLM arcade prototypes); not part of the course pipeline.
+- `scratch/` — gitignored throwaway.
+- `es/` — Spanish mirror: `es/docs/` mostly mirrors the docs tree but uses translated filenames (e.g. `docs/prompt-caching.md` ↔ `es/docs/cache-de-prompts.md`), so find the existing counterpart before creating a file. A few docs have no Spanish version, and `es/labs/` is partial and stale; the English docs are the source of truth. Spanish filenames are allowed only inside `es/`.
 
 ## Conventions
 
-- **Artifacts in English** (code, comments, docs, commits, file names). Chat replies may follow the user's language.
-- **Spanish mirror under `es/`** (and `proyecto/es/`): when root English docs change, mirror them there. Spanish file names are allowed only inside `es/`.
-- **AI-first docs:** tables/key-value lists over prose, one concept per file, a `README.md` index in every directory.
-- File names: lowercase-with-hyphens. Commits: Conventional Commits, English.
+- Artifacts in English (code, comments, docs, commits, file names); chat replies may follow the user's language.
+- Docs are AI-first: tables/key-value lists over prose, one concept per file, a `README.md` index in every directory.
+- Filenames: lowercase-with-hyphens. Commits: Conventional Commits in English, scoped by area (`docs(playbook):`, `chore(submodule):`).
 
-## Repository layout
+## Submodule workflow
 
-Course repo (UCAB Applied AI) with three content areas: `docs/` (knowledge base: DGX Spark, CUDA, QLoRA), `labs/` (lab logs/code), `proyecto/` (semester project). `scratch/` is gitignored throwaway; `.agents/skills/` holds agent skills (`edge-clean-copilot`, `inference-security-hardening`, `secure-ssh-tunnels`).
+- `proyecto-personal/` is `Jrgil20/edge-clean-copilot`. The checkout is on `main`; check `git -C proyecto-personal branch --show-current`. Don't switch branches or move the pointer unless asked.
+- `.agents/dev-ai-toolkit` is a second, tooling-only submodule.
+- Commit and push inside `proyecto-personal/` first, then commit the updated pointer in this repo (`chore(submodule): ...`).
+- `proyecto/` is a plain folder (not a submodule yet); its docs are the project source of truth.
+- No CI, lint or root build: verification is per subproject.
 
-### Git submodules (easy to get wrong)
+## Course project (`proyecto/`)
 
-- `proyecto/` is a **separate repo** (`Jrgil20/edge-clean-copilot`, branch `main`). Commit and push inside `proyecto/` first, then commit the updated pointer in this parent repo (history shows `chore(submodule): update edge-clean-copilot pointer ...`).
-- `.agents/dev-ai-toolkit` is also a submodule.
-- `*.gguf` and model weights are gitignored; never commit them.
+See `proyecto/README.md` and `proyecto/docs/`; the project maps the six required pillars to concrete Spark components. Don't reuse the Edge Clean Copilot commands, ports, measurements or claims here.
 
-## Semester project: Edge Clean Copilot (`proyecto/`)
+## Personal project (`proyecto-personal/`)
 
-Fine-tuned SLM (Qwen2.5-Coder-1.5B-Instruct, LoRA) quantized to GGUF Q4_K_M, served via `llama.cpp`, wrapped by a hexagonal TypeScript CLI that refactors code toward Clean Architecture/DDD offline. Operating model: "Cold Staging, Hot Burst" — develop/test offline on a laptop with mocks, then burst to the DGX Spark cluster (over SSH) for distillation/training.
+Fine-tuned SLM (Qwen2.5-Coder-1.5B-Instruct, LoRA) quantized to GGUF Q4_K_M, served by `llama.cpp`, wrapped by a hexagonal TypeScript CLI that refactors code toward Clean Architecture/DDD offline. Operating model: "Cold Staging, Hot Burst" — develop/test offline with mocks, then burst to the DGX Spark for training/evaluation.
 
-Start a session with `python3 proyecto/status.py` (zero-dependency health/next-steps dashboard) and the project reference in `proyecto/docs/project/project-analysis.md` (or historical log at `proyecto/docs/history/progress-and-milestones.md`). The `edge-clean-copilot` skill (`.agents/skills/edge-clean-copilot/SKILL.md`) is the operational guide.
+Pipeline: `dataset/` (ChatML JSONL) → `training/` (recipes → LoRA → GGUF) → `models/` + `bin/` wrappers → `cli/` → `evaluation/` (CAS benchmark).
 
-### Pipeline (data flows left to right)
-
-`dataset/` (ChatML seed pairs, train/eval split) → `training/train_lora.py` (recipe-driven, recipes in `training/recipes/`) → `training/convert_to_gguf.sh` → `models/` → served by `bin/` wrappers → consumed by `cli/` → scored by `evaluation/`.
-
-### CLI (`proyecto/cli`, pnpm, TypeScript ESM)
-
-Hexagonal layout under `src/`: `domain/entities` ← `application/{ports,use-cases,dtos}` ← `infrastructure/{ai,cli,fs}`, plus `shared/{types,errors}`. Dependencies point inward only; `infrastructure/ai` implements the inference ports (a `MockInferenceAdapter` is used by unit tests so no model is needed). Entry point: `src/infrastructure/cli/index.ts` (commander), bin `clean-copilot`.
+CLI (`proyecto-personal/cli`, pnpm only, TypeScript ESM):
 
 ```bash
-cd proyecto/cli
+cd proyecto-personal/cli
 pnpm install
-pnpm test                          # vitest run (all)
-pnpm vitest run tests/domain       # one directory
-pnpm vitest run -t "test name"     # one test by name
+pnpm test                          # vitest (all)
+pnpm exec vitest run tests/domain/entities/SourceFile.test.ts   # single file
+pnpm exec vitest run -t "extracts code blocks"                  # single test by name
 pnpm build                         # tsc -> dist/
-pnpm dev <args>                    # tsx src/infrastructure/cli/index.ts
+pnpm dev refactor <file> --mock    # no model server needed
 ```
 
-### Training and evaluation (Python, run from their own directories)
+Python tests use stdlib `unittest`, not pytest; run them from `proyecto-personal/` (full commands in `proyecto-personal/CLAUDE.md`). Model weights (`*.gguf`, `*.safetensors`, `output/`) are gitignored; never commit them.
 
-```bash
-cd proyecto/training
-python3 train_lora.py --recipe <recipes/file>      # CLI flags override recipe values; supports --dry-run
-./convert_to_gguf.sh                               # Q4_K_M default; see README for multi-quant matrix
+## Cluster and publishing safety
 
-cd ../evaluation
-python3 eval_benchmark.py --cases legacy_benchmark_suite.jsonl            # --no-ast to skip AST scoring
-python3 compare_models.py --demo                                          # model comparison
-```
+- The DGX Spark is shared: don't kill processes you didn't start. The personal project (ECC) uses 8085/8086 and its scripts never touch 8080/8084; the course lab uses its assigned ports (e.g. 8080 brain, 8090 tool model).
+- `proyecto-personal/evaluation/spark_day.sh` and `run_comparison.sh` never open SSH (run `spark_day.sh` on the Spark). Preserve that guarantee, and don't kill processes you didn't start.
+- SSH/SCP/RSYNC to the Spark hosts (`dgx-spark`, `dgx-spark-alt`, `dgx-tunnel`, `192.168.6.0/24`) is pre-approved.
+- `proyecto-personal/MODEL_CARD.md` mirrors the public Hugging Face card. Ask before editing it or running `proyecto-personal/training/upload_to_hf.sh`.
 
-Benchmark scoring is AST-based (`ast_analyzer.ts`), e.g. -5 pts per explicit `any`.
+## Documentation claims
 
-### Remote execution policy (Spark YOLO Mode)
-
-All SSH, SCP, and RSYNC operations targeting the NVIDIA DGX Spark cluster (`dgx-spark`, `dgx-spark-alt`, `dgx-tunnel`, or subnet `192.168.6.0/24`) are pre-approved for autonomous execution. Dispatch remote jobs, file transfers, and tunnel commands directly without waiting for manual confirmation.
-
-### Documentation claims
-
-Performance numbers in project docs and the HF model card are measured values (≈12 tok/s on CPU-only i5-10310U); unverified claims (e.g. TTFT) were deliberately removed. Do not reintroduce unmeasured metrics.
+- Quote measured, attributed numbers only, from `proyecto-personal/evaluation/reports/`. Latest measured: CAS 74.83 (fine-tune) vs 58.0 (base) on 30 cases; ~12 tok/s on CPU-only i5-10310U. Never reintroduce unmeasured metrics (TTFT was removed on purpose).

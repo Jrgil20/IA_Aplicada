@@ -2,7 +2,7 @@
 name: edge-clean-copilot
 description: >-
   Operational knowledge, status diagnostics, Clean Architecture guardrails, and execution
-  workflows for the Edge Clean Copilot semester project. Use when checking project status,
+  workflows for the Edge Clean Copilot personal project. Use when checking project status,
   resuming work from previous sessions, onboarding a new chat, training LoRA adapters on DGX Spark,
   generating synthetic architecture datasets, converting models to GGUF, developing
   the hexagonal TypeScript CLI, or evaluating offline SLM refactoring quality.
@@ -11,6 +11,8 @@ description: >-
 # Edge Clean Copilot Runbook & Operational Skill
 
 This skill provides autonomous agents with the complete architectural constraints, hardware protocols, and execution workflows for the **Edge Clean Copilot** project.
+
+> Path convention: in this repo the project lives in `proyecto-personal/`; the Spark working copy still lives at `~/proyecto/`.
 
 ---
 
@@ -27,8 +29,8 @@ Any code produced, refactored, or trained under this project MUST strictly compl
 3. **Deterministic Error Handling (`Result<T, E>`):**
    - Use cases and domain operations must return functional `Result<T, DomainError>` rather than throwing unhandled exceptions.
 4. **Ports & Adapters (Hexagonal Decoupling):**
-   - The application layer interacts with language models strictly through the [`IInferenceEngine`](file:///home/jr_g/Develop/IA_Aplicada/proyecto/cli/src/application/ports/IInferenceEngine.ts) port interface.
-   - Core CLI logic must be 100% testable offline via [`MockInferenceAdapter`](file:///home/jr_g/Develop/IA_Aplicada/proyecto/cli/src/infrastructure/ai/MockInferenceAdapter.ts).
+   - The application layer interacts with language models strictly through the [`IInferenceEngine`](file:///home/jr_g/Develop/IA_Aplicada/proyecto-personal/cli/src/application/ports/IInferenceEngine.ts) port interface.
+   - Core CLI logic must be 100% testable offline via [`MockInferenceAdapter`](file:///home/jr_g/Develop/IA_Aplicada/proyecto-personal/cli/src/infrastructure/ai/MockInferenceAdapter.ts).
 
 ---
 
@@ -74,19 +76,19 @@ When connecting to the **NVIDIA DGX Spark** (`192.168.6.35`, `ucab-spark1`):
 
 ### 4.1 Synthetic Dataset Generation
 ```bash
-python3 proyecto/dataset/generate_with_teacher.py \
+python3 proyecto-personal/dataset/generate_with_teacher.py \
   --url "http://192.168.6.35:8085/v1/chat/completions" \
   --max-time-minutes 15.0 \
-  --output "proyecto/dataset/generated_examples.jsonl"
+  --output "proyecto-personal/dataset/generated_examples.jsonl"
 ```
 
 ### 4.2 Dataset Validation
 ```bash
-python3 proyecto/dataset/validate_dataset.py \
-  proyecto/dataset/generated_examples.jsonl
+python3 proyecto-personal/dataset/validate_dataset.py \
+  proyecto-personal/dataset/generated_examples.jsonl
 ```
 
-### 4.3 LoRA Fine-Tuning Burst (on Spark)
+### 4.3 LoRA Fine-Tuning Burst (on Spark, from `~/`; its copy is `~/proyecto/`)
 ```bash
 /home/ucab-spark1/lora_venv/bin/python3 proyecto/training/train_lora.py \
   --model-id "Qwen/Qwen2.5-Coder-1.5B-Instruct" \
@@ -102,13 +104,13 @@ python3 proyecto/dataset/validate_dataset.py \
 
 ### 4.4 Automated One-Click GGUF Quantization (Phase 3)
 ```bash
-cd proyecto/training
+cd ~/proyecto/training   # on the Spark; locally use proyecto-personal/training
 ./convert_to_gguf.sh --all --clean-f16
 ```
 
 ### 4.5 Local CLI Development & Testing
 ```bash
-cd proyecto/cli
+cd proyecto-personal/cli
 pnpm install
 pnpm test
 pnpm run dev refactor src/domain/entities/SourceFile.ts --mock
@@ -121,7 +123,7 @@ pnpm run dev refactor src/domain/entities/SourceFile.ts --mock
 When starting a fresh chat session or resuming work, execute:
 
 ```bash
-python3 proyecto/status.py
+python3 proyecto-personal/status.py
 ```
 
 This single command inspects:
@@ -130,5 +132,5 @@ This single command inspects:
 3. **CLI & Benchmark health** (28 Vitest unit tests, Clean Architecture Score harness).
 4. **Immediate fork choices** (Laptop offline cold staging vs DGX Spark hot burst).
 
-For deep architectural documentation, consult [`proyecto/docs/project/project-analysis.md`](file:///home/jr_g/Develop/IA_Aplicada/proyecto/docs/project/project-analysis.md), [`proyecto/docs/history/progress-and-milestones.md`](file:///home/jr_g/Develop/IA_Aplicada/proyecto/docs/history/progress-and-milestones.md), and [`proyecto/docs/history/detailed-roadmap.md`](file:///home/jr_g/Develop/IA_Aplicada/proyecto/docs/history/detailed-roadmap.md).
+For deep architectural documentation, consult [`proyecto-personal/docs/project/project-analysis.md`](file:///home/jr_g/Develop/IA_Aplicada/proyecto-personal/docs/project/project-analysis.md), [`proyecto-personal/docs/history/progress-and-milestones.md`](file:///home/jr_g/Develop/IA_Aplicada/proyecto-personal/docs/history/progress-and-milestones.md), and [`proyecto-personal/docs/history/detailed-roadmap.md`](file:///home/jr_g/Develop/IA_Aplicada/proyecto-personal/docs/history/detailed-roadmap.md).
 

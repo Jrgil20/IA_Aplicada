@@ -1,6 +1,6 @@
 # Choosing a Model for an Application
 
-> **AI-first decision guide.** A repeatable process to pick, and later replace, a model. Model names and versions change quickly: the criteria matter more than the list. No benchmark scores are claimed; evaluate candidates on your own test set. Related: [Playbook: Model Tier Decisions](./playbook/model-tier-decisions.md), [Model Serving](./model-serving-for-apps.md), [Applied AI Use Cases](./applied-ai-use-cases.md), [Model Factory Architecture](../proyecto/docs/architecture/model-factory-architecture.md).
+> **AI-first decision guide.** A repeatable process to pick, and later replace, a model. Model names and versions change quickly: the criteria matter more than the list. No benchmark scores are claimed; evaluate candidates on your own test set. Related: [Playbook: Model Tier Decisions](./playbook/model-tier-decisions.md), [Model Serving](./model-serving-for-apps.md), [Applied AI Use Cases](./applied-ai-use-cases.md), [Model Factory Architecture](../proyecto-personal/docs/architecture/model-factory-architecture.md).
 
 ---
 
@@ -50,9 +50,9 @@
 
 | Finding | Source |
 |---------|--------|
-| The fine-tuned 1.5B beat its own base model on the project suite (+16.8 CAS points, 95% bootstrap CI reported) | `proyecto/docs/project/project-analysis.md` |
-| The proposal's comparison against general commercial models was never run | `proyecto/docs/project/retrospective.md` |
-| Candidate bases are tracked in the model factory (Qwen2.5-Coder, Llama-3.2, Gemma-2, SmolLM2, DeepSeek) | `proyecto/docs/architecture/model-factory-architecture.md` |
+| The fine-tuned 1.5B beat its own base model on the project suite (+16.8 CAS points, 95% bootstrap CI reported) | `proyecto-personal/docs/project/project-analysis.md` |
+| The proposal's comparison against general commercial models was never run | `proyecto-personal/docs/project/retrospective.md` |
+| Candidate bases are tracked in the model factory (Qwen2.5-Coder, Llama-3.2, Gemma-2, SmolLM2, DeepSeek) | `proyecto-personal/docs/architecture/model-factory-architecture.md` |
 
 Implication: a specialized small model is justified by a measured gain over its base on your task, not by size alone. Run the missing comparison before claiming parity with frontier models.
 

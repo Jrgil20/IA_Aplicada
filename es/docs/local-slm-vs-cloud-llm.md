@@ -45,7 +45,7 @@ Ejecutar modelos en local se justifica técnica y económicamente **únicamente*
 
 ### 3.3. Fine-Tuning Específico con LoRA/QLoRA (Especialización en el Edge)
 - **Problema:** Los modelos generales en la nube carecen de apego determinista a estándares internos muy estrictos (ej. linting AST propietario, DSLs internas o reglas de Clean Architecture).
-- **Solución:** Entrenar un modelo liviano (1.5B o 7B) mediante adaptadores de bajo rango (LoRA) con datasets sintéticos curados (como se demostró en el proyecto de semestre *Edge Clean Copilot*). Un modelo de 1.5B ajustado puede superar a un modelo general de 70B en una tarea de transformación acotada y determinista.
+- **Solución:** Entrenar un modelo liviano (1.5B o 7B) mediante adaptadores de bajo rango (LoRA) con datasets sintéticos curados (como se exploró en el proyecto personal *Edge Clean Copilot*). Un modelo de 1.5B ajustado puede superar a un modelo general de 70B en una tarea de transformación acotada y determinista.
 
 ### 3.4. Garantía de SLAs y Desacople de Caídas de Proveedores (Cores de Misión Crítica)
 - **Problema:** Los motores transaccionales críticos (core bancario, control industrial, liquidación de pagos, ruteo de telecomunicaciones) requieren contractualmente "Cinco Nueves" (99.999%) de disponibilidad. Las APIs públicas en la nube sufren caídas de proveedores, límites de tasa (`HTTP 429`), fluctuaciones de ruteo WAN y picos de latencia fuera del control corporativo.

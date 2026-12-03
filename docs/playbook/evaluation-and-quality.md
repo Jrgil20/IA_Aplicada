@@ -1,6 +1,6 @@
 # Evaluation and Quality: Is It Good Enough, and Does It Stay Good?
 
-> **Evaluation guide.** Every decision in this playbook (model tier, routing, cheaper model, caching) depends on measuring quality on your task. This repo's own example: `proyecto/evaluation/` scores outputs with an AST-based metric (CAS) and reports bootstrap confidence intervals.
+> **Evaluation guide.** Every decision in this playbook (model tier, routing, cheaper model, caching) depends on measuring quality on your task. This repo's own example: `proyecto-personal/evaluation/` scores outputs with an AST-based metric (CAS) and reports bootstrap confidence intervals.
 
 ---
 

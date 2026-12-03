@@ -57,7 +57,7 @@ During Lab 4/6, `llama-server -c 4096` ran with 4 slots, so each conversation go
 
 ### Lesson: isolate instances
 
-Concurrent `llama-server` instances on distinct ports (e.g. `8085` vs `8080`) keep memory buffers and slot queues apart, so evaluation runs do not disturb live traffic (see `proyecto/docs/history/session-2026-10-22-burst-and-lessons.md`).
+Concurrent `llama-server` instances on distinct ports (e.g. `8085` vs `8080`) keep memory buffers and slot queues apart, so evaluation runs do not disturb live traffic (see `proyecto-personal/docs/history/session-2026-10-22-burst-and-lessons.md`).
 
 ## 4. Deployment Topologies
 

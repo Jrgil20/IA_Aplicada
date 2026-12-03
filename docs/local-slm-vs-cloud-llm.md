@@ -45,7 +45,7 @@ Running local models is technically and economically justified **only** in the f
 
 ### 3.3. Task-Specific LoRA/QLoRA Fine-Tuning (Edge Specialization)
 - **Problem:** General cloud models lack deterministic adherence to strict, niche internal standards (e.g., custom AST linting, proprietary DSLs, or Clean Architecture refactoring constraints).
-- **Solution:** Fine-tune a lightweight model (1.5B or 7B) using low-rank adapters (LoRA) on curated synthetic datasets (as demonstrated in the *Edge Clean Copilot* semester project). A fine-tuned 1.5B model can outperform a 70B general model on a single, deterministic transformation task.
+- **Solution:** Fine-tune a lightweight model (1.5B or 7B) using low-rank adapters (LoRA) on curated synthetic datasets (as explored in the *Edge Clean Copilot* personal project). A fine-tuned 1.5B model can outperform a 70B general model on a single, deterministic transformation task.
 
 ### 3.4. SLA Guarantees & Vendor Outage Decoupling (Mission-Critical Cores)
 - **Problem:** Mission-critical transactional engines (core banking, industrial control, payment settlement, telecom routing) require contractual "Five Nines" (99.999%) availability. Public cloud APIs can suffer from third-party vendor outages, rate limiting (`HTTP 429`), network route flapping, and latency spikes outside the enterprise's control.

@@ -57,7 +57,7 @@ Durante el Lab 4/6, `llama-server -c 4096` se ejecutó con 4 slots, así que cad
 
 ### Lección: aislar instancias
 
-Instancias concurrentes de `llama-server` en puertos distintos (p. ej. `8085` vs `8080`) mantienen separados los buffers de memoria y las colas de slots, así las corridas de evaluación no perturban el tráfico en vivo (ver `proyecto/docs/history/session-2026-10-22-burst-and-lessons.md`).
+Instancias concurrentes de `llama-server` en puertos distintos (p. ej. `8085` vs `8080`) mantienen separados los buffers de memoria y las colas de slots, así las corridas de evaluación no perturban el tráfico en vivo (ver `proyecto-personal/docs/history/session-2026-10-22-burst-and-lessons.md`).
 
 ## 4. Topologías de Despliegue
 

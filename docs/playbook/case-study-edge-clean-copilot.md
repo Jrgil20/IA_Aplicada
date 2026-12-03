@@ -1,6 +1,6 @@
 # Case Study: Edge Clean Copilot Through the Playbook
 
-> **Applied example.** Runs this repo's semester project (`proyecto/`) through each playbook question, using only documented evidence. Sources: `proyecto/docs/project/project-analysis.md`, `proyecto/docs/project/retrospective.md`, and the history logs. Findings reflect the analysis at the time it was written; some issues may have been fixed since (check `python3 proyecto/status.py`).
+> **Applied example.** Runs this repo's personal project (`proyecto-personal/`) through each playbook question, using only documented evidence. Sources: `proyecto-personal/docs/project/project-analysis.md`, `proyecto-personal/docs/project/retrospective.md`, and the history logs. Findings reflect the analysis at the time it was written; some issues may have been fixed since (check `python3 proyecto-personal/status.py`).
 
 ---
 

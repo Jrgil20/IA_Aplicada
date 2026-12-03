@@ -10,7 +10,7 @@
 |----------|---------|
 | Per-query router or escalation cascade in code? | **No.** |
 | Documented? | **Partially.** `local-slm-vs-cloud-llm.md` §3.5 and §5 define static tiers (sensitive vs. public data). No confidence-based or cost-based escalation. |
-| Closest existing code | `proyecto/bin/copilot-local`: manual all-or-nothing switch between GitHub Copilot cloud and the local model. Does not decide per request. Unevaluated (`project-analysis.md`, C5). |
+| Closest existing code | `proyecto-personal/bin/copilot-local`: manual all-or-nothing switch between GitHub Copilot cloud and the local model. Does not decide per request. Unevaluated (`project-analysis.md`, C5). |
 | `ideas.md` / `next-steps.md` mention cost routing? | **No.** |
 | Grep noise (not routing) | DGX network gateway, regex fallback in AST scoring, CVSS "escalates" in lab 2. |
 
@@ -19,8 +19,8 @@
 | Block | Where | Use in a router |
 |-------|-------|-----------------|
 | Cheap local model | Qwen2.5-Coder-1.5B Q4_K_M via `llama.cpp` (≈12 tok/s, CPU-only i5-10310U, measured) | Tier 1 answerer |
-| Quality benchmark | `proyecto/evaluation/` (30 cases, CAS score, 95% bootstrap CI) | Measure quality loss caused by routing |
-| Inference port | `proyecto/cli/src/application/ports` (hexagonal) | Router as an adapter; domain untouched |
+| Quality benchmark | `proyecto-personal/evaluation/` (30 cases, CAS score, 95% bootstrap CI) | Measure quality loss caused by routing |
+| Inference port | `proyecto-personal/cli/src/application/ports` (hexagonal) | Router as an adapter; domain untouched |
 | Static tiering policy | `local-slm-vs-cloud-llm.md` §5 | Hard constraints (never send sensitive data to cloud) |
 
 ## 3. Proposed Pattern: Cascade

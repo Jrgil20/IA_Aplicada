@@ -39,18 +39,21 @@ Todo el contenido en `/docs`, `/proyecto` y `/labs` sigue principios de **docume
 
 ```
 .
-├── proyecto/     # Proyecto de semestre: Edge Clean Copilot, propuesta e ideas
-├── labs/         # Bitácoras, código y entregas de laboratorios prácticos
-└── docs/         # Base de conocimiento técnico (DGX Spark, CUDA, QLoRA, etc.)
+├── next-session.md       # Handoff completado: corrida de evaluación en Spark (2026-11-05)
+├── proyecto/             # Proyecto de la materia: integrador de seis pilares
+├── proyecto-personal/    # Proyecto personal: Edge Clean Copilot
+├── labs/                 # Bitácoras, código y entregas de laboratorios prácticos
+└── docs/                 # Base de conocimiento técnico (DGX Spark, CUDA, QLoRA, etc.)
 ```
 
 ### Secciones
 
-- [**Proyecto (`/proyecto`)**](../proyecto/es/README.md):
-  - [Análisis y Evaluación del Proyecto](../proyecto/es/docs/project/project-analysis.md)
-  - [Retrospectiva y Lecciones Aprendidas](../proyecto/es/docs/project/retrospective.md)
-  - [Propuesta Técnica: Edge Clean Copilot](../proyecto/es/docs/project/propuesta.md)
-  - [Banco de Ideas](../proyecto/es/docs/project/ideas.md)
+- [**Proyecto de la materia (`/proyecto`)**](../proyecto/README.md): integrador final, seis pilares, asistente local para un taller mecánico.
+- [**Proyecto personal (`/proyecto-personal`)**](../proyecto-personal/es/README.md):
+  - [Análisis y Evaluación del Proyecto](../proyecto-personal/es/docs/project/project-analysis.md)
+  - [Retrospectiva y Lecciones Aprendidas](../proyecto-personal/es/docs/project/retrospective.md)
+  - [Propuesta Técnica: Edge Clean Copilot](../proyecto-personal/es/docs/project/propuesta.md)
+  - [Banco de Ideas](../proyecto-personal/es/docs/project/ideas.md)
 - [**Laboratorios (`/labs`)**](./labs/README.md):
   - [Lab 01: Configuración de Entorno & Inferencia Local](./labs/lab-01.md)
 - [**Documentación (`/docs`)**](./docs/README.md):

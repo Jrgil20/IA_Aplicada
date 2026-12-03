@@ -10,7 +10,7 @@
 |----------|----------|
 | ¿Router por consulta o cascada de escalado en el código? | **No.** |
 | ¿Documentado? | **Parcialmente.** `local-slm-vs-cloud-llm.md` §3.5 y §5 definen niveles estáticos (datos sensibles vs. públicos). No hay escalado basado en confianza ni en costo. |
-| Código existente más cercano | `proyecto/bin/copilot-local`: interruptor manual de todo o nada entre GitHub Copilot en la nube y el modelo local. No decide por solicitud. Sin evaluar (`project-analysis.md`, C5). |
+| Código existente más cercano | `proyecto-personal/bin/copilot-local`: interruptor manual de todo o nada entre GitHub Copilot en la nube y el modelo local. No decide por solicitud. Sin evaluar (`project-analysis.md`, C5). |
 | ¿`ideas.md` / `next-steps.md` mencionan ruteo por costo? | **No.** |
 | Ruido en grep (no es ruteo) | Gateway de red del DGX, fallback regex en el scoring AST, "escalates" de CVSS en el lab 2. |
 
@@ -19,8 +19,8 @@
 | Pieza | Dónde | Uso en un router |
 |-------|-------|------------------|
 | Modelo local barato | Qwen2.5-Coder-1.5B Q4_K_M con `llama.cpp` (≈12 tok/s, solo CPU i5-10310U, medido) | Respondedor del nivel 1 |
-| Benchmark de calidad | `proyecto/evaluation/` (30 casos, score CAS, IC bootstrap 95%) | Medir la pérdida de calidad causada por el ruteo |
-| Puerto de inferencia | `proyecto/cli/src/application/ports` (hexagonal) | Router como adaptador; dominio intacto |
+| Benchmark de calidad | `proyecto-personal/evaluation/` (30 casos, score CAS, IC bootstrap 95%) | Medir la pérdida de calidad causada por el ruteo |
+| Puerto de inferencia | `proyecto-personal/cli/src/application/ports` (hexagonal) | Router como adaptador; dominio intacto |
 | Política de niveles estática | `local-slm-vs-cloud-llm.md` §5 | Restricciones duras (nunca enviar datos sensibles a la nube) |
 
 ## 3. Patrón Propuesto: Cascada

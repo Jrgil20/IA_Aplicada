@@ -1,6 +1,6 @@
 # Elegir un Modelo para una Aplicación
 
-> **Guía de decisión AI-first.** Un proceso repetible para elegir, y luego reemplazar, un modelo. Los nombres y versiones cambian rápido: importan más los criterios que la lista. No se afirman puntajes de benchmark; evaluar los candidatos con tu propio conjunto de pruebas. Relacionado: [Playbook: Decisiones de Nivel de Modelo](./playbook/decisiones-de-nivel-de-modelo.md), [Servir Modelos](./servir-modelos-para-apps.md), [Casos de Uso de IA Aplicada](./casos-de-uso-ia-aplicada.md), [Arquitectura Model Factory](../../proyecto/es/docs/architecture/model-factory-architecture.md).
+> **Guía de decisión AI-first.** Un proceso repetible para elegir, y luego reemplazar, un modelo. Los nombres y versiones cambian rápido: importan más los criterios que la lista. No se afirman puntajes de benchmark; evaluar los candidatos con tu propio conjunto de pruebas. Relacionado: [Playbook: Decisiones de Nivel de Modelo](./playbook/decisiones-de-nivel-de-modelo.md), [Servir Modelos](./servir-modelos-para-apps.md), [Casos de Uso de IA Aplicada](./casos-de-uso-ia-aplicada.md), [Arquitectura Model Factory](../../proyecto-personal/es/docs/architecture/model-factory-architecture.md).
 
 ---
 
@@ -50,9 +50,9 @@
 
 | Hallazgo | Fuente |
 |----------|--------|
-| El 1.5B afinado superó a su propio modelo base en la suite del proyecto (+16.8 puntos CAS, IC bootstrap 95% reportado) | `proyecto/docs/project/project-analysis.md` |
-| La comparación de la propuesta contra modelos comerciales generales nunca se ejecutó | `proyecto/docs/project/retrospective.md` |
-| Las bases candidatas se siguen en el model factory (Qwen2.5-Coder, Llama-3.2, Gemma-2, SmolLM2, DeepSeek) | `proyecto/docs/architecture/model-factory-architecture.md` |
+| El 1.5B afinado superó a su propio modelo base en la suite del proyecto (+16.8 puntos CAS, IC bootstrap 95% reportado) | `proyecto-personal/docs/project/project-analysis.md` |
+| La comparación de la propuesta contra modelos comerciales generales nunca se ejecutó | `proyecto-personal/docs/project/retrospective.md` |
+| Las bases candidatas se siguen en el model factory (Qwen2.5-Coder, Llama-3.2, Gemma-2, SmolLM2, DeepSeek) | `proyecto-personal/docs/architecture/model-factory-architecture.md` |
 
 Implicación: un modelo pequeño especializado se justifica por una mejora medida frente a su base en tu tarea, no solo por el tamaño. Ejecutar la comparación faltante antes de afirmar paridad con modelos de frontera.
 

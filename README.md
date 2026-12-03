@@ -39,19 +39,21 @@ All content in `/docs`, `/proyecto`, and `/labs` follows **AI-first documentatio
 
 ```
 .
-├── next-session.md  # Pending handoff: Spark evaluation run (delete when DONE)
-├── proyecto/     # Semester project: Edge Clean Copilot, proposal and ideas
-├── labs/         # Logs, code, and submissions for hands-on labs
-└── docs/         # Technical knowledge base (DGX Spark, CUDA, QLoRA, etc.)
+├── next-session.md       # Completed handoff: Spark evaluation run (2026-11-05)
+├── proyecto/             # Course project: six-pillar integrator
+├── proyecto-personal/    # Personal project: Edge Clean Copilot
+├── labs/                 # Logs, code, and submissions for hands-on labs
+└── docs/                 # Technical knowledge base (DGX Spark, CUDA, QLoRA, etc.)
 ```
 
 ### Sections
 
-- [**Project (`/proyecto`)**](./proyecto/README.md):
-  - [Project Analysis & Assessment](./proyecto/docs/project/project-analysis.md)
-  - [Retrospective & Lessons Learned](./proyecto/docs/project/retrospective.md)
-  - [Technical Proposal: Edge Clean Copilot](./proyecto/docs/project/propuesta.md)
-  - [Idea Bank](./proyecto/docs/project/ideas.md)
+- [**Course project (`/proyecto`)**](./proyecto/README.md): final integrator, six pillars, local assistant for a mechanic shop.
+- [**Personal project (`/proyecto-personal`)**](./proyecto-personal/README.md):
+  - [Project Analysis & Assessment](./proyecto-personal/docs/project/project-analysis.md)
+  - [Retrospective & Lessons Learned](./proyecto-personal/docs/project/retrospective.md)
+  - [Technical Proposal: Edge Clean Copilot](./proyecto-personal/docs/project/propuesta.md)
+  - [Idea Bank](./proyecto-personal/docs/project/ideas.md)
 - [**Labs (`/labs`)**](./labs/README.md):
   - [Lab 01: Environment Setup & Local Inference](./labs/lab-01.md)
 - [**Documentation (`/docs`)**](./docs/README.md):
