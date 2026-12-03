@@ -26,7 +26,7 @@ Course repo for UCAB Applied Artificial Intelligence.
 - `docs/` — AI-first knowledge base: `playbook/` (product decisions, costs, privacy, hardening, evaluation, production), `dgx/`, `cuda/`, `qlora/`, plus model selection, cost routing, serving and prompt-caching guides.
 - `labs/` — seven labs: report `lab-0N.md` plus working dir `labN/` (`datos/`, `scripts/`, `salidas/`). Lab 3/4 gitignore `salidas/*`; lab 5 tracks html/json/md. Don't force-add ignored outputs.
 - `proyecto/` — course project submodule: DevSecOps Local (six-pillar integrator, docs in Spanish).
-- `proyecto-hardwareguard/` — paused HardwareGuard AI submodule (documentation only; don't implement).
+- `proyecto-hardwareguard/` — HardwareGuard AI submodule planned as a reduced-scope PoC after the core DevSecOps deliverable (documentation only today; don't implement until the core is on track).
 - `proyecto-personal/` — separate repo (submodule): Edge Clean Copilot (personal project).
 - `experiments/` — tracked side experiments (parallel LLM arcade prototypes); not part of the course pipeline.
 - `scratch/` — gitignored throwaway.
@@ -48,7 +48,7 @@ Course repo for UCAB Applied Artificial Intelligence.
 
 ## Course project (`proyecto/`)
 
-Chosen idea: Option 6 — DevSecOps Local, a 100 % local assistant for PR, architecture and error review on the DGX Spark. Foundational docs live in `proyecto/docs/` (Spanish): vision, scope, functional and non-functional requirements, features and suggested stack. The HardwareGuard AI proposal is parked in `proyecto-hardwareguard/` as documentation only — don't implement it unless explicitly asked. Don't reuse the Edge Clean Copilot commands, ports, measurements or claims here.
+Chosen idea: Option 6 — DevSecOps Local, a 100 % local assistant for PR, architecture and error review on the DGX Spark. Foundational docs live in `proyecto/docs/` (Spanish): vision, scope, functional and non-functional requirements, features and suggested stack. HardwareGuard AI stays in `proyecto-hardwareguard/` as a reduced-scope PoC planned after the core deliverable (`proyecto/docs/09-roadmap-nucleo-poc-spark.md`); don't implement it before the core is on track. Don't reuse the Edge Clean Copilot commands, ports, measurements or claims here.
 
 ## Personal project (`proyecto-personal/`)
 
