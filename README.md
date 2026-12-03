@@ -40,7 +40,7 @@ All content in `/docs`, `/proyecto`, and `/labs` follows **AI-first documentatio
 ```
 .
 ├── next-session.md       # Completed handoff: Spark evaluation run (2026-11-05)
-├── proyecto/                # Course project workspace (requirements only)
+├── proyecto/                # Course project: DevSecOps Local (submodule)
 ├── proyecto-hardwareguard/  # Paused proposal: HardwareGuard AI (docs only)
 ├── proyecto-personal/       # Personal project: Edge Clean Copilot
 ├── labs/                 # Logs, code, and submissions for hands-on labs
@@ -49,7 +49,7 @@ All content in `/docs`, `/proyecto`, and `/labs` follows **AI-first documentatio
 
 ### Sections
 
-- [**Course project (`/proyecto`)**](./proyecto/README.md): workspace for the six-pillar integrator; requirements only, idea pending.
+- [**Course project (`/proyecto`)**](./proyecto/README.md): DevSecOps Local, the six-pillar integrator; foundational docs in Spanish.
 - [**Paused proposal (`/proyecto-hardwareguard`)**](./proyecto-hardwareguard/README.md): HardwareGuard AI, documentation only.
 - [**Personal project (`/proyecto-personal`)**](./proyecto-personal/README.md):
   - [Project Analysis & Assessment](./proyecto-personal/docs/project/project-analysis.md)

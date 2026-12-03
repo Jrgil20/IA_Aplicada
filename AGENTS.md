@@ -9,7 +9,7 @@ Guidance for agents working in this repository.
 - `python3 proyecto-personal/status.py` — zero-dependency dashboard: dataset split, GGUF, CLI wiring, latest attributed benchmark. It never opens SSH.
 - `proyecto-personal/CLAUDE.md` — authoritative guide for the personal project (full command matrix, hexagonal rules, dataset/training/evaluation constraints). `proyecto-personal/` has no `AGENTS.md`, so OpenCode falls back to `CLAUDE.md`; read it before changing the submodule.
 - `labs/labN/AGENTS.md` (labs 3–5) — per-lab rules (fixed "today" date, deliverable paths, forbidden actions). Read before running lab code.
-- `proyecto/` — course project workspace; read `proyecto/README.md` and `proyecto/docs/requirements.md`. `proyecto-hardwareguard/` is a paused proposal (documentation only).
+- `proyecto/` — chosen course project (DevSecOps Local); read `proyecto/README.md` and `proyecto/docs/`. `proyecto-hardwareguard/` is a paused proposal (documentation only).
 - `next-session.md` — completed handoff (marked DONE 2026-11-05); historical, don't restart that work.
 - `proyecto-personal/odd/tasks/` — in-flight feature specs and task logs; read the relevant one before resuming.
 
@@ -25,7 +25,7 @@ Course repo for UCAB Applied Artificial Intelligence.
 
 - `docs/` — AI-first knowledge base: `playbook/` (product decisions, costs, privacy, hardening, evaluation, production), `dgx/`, `cuda/`, `qlora/`, plus model selection, cost routing, serving and prompt-caching guides.
 - `labs/` — seven labs: report `lab-0N.md` plus working dir `labN/` (`datos/`, `scripts/`, `salidas/`). Lab 3/4 gitignore `salidas/*`; lab 5 tracks html/json/md. Don't force-add ignored outputs.
-- `proyecto/` — course project workspace: requirements only, idea pending.
+- `proyecto/` — course project submodule: DevSecOps Local (six-pillar integrator, docs in Spanish).
 - `proyecto-hardwareguard/` — paused HardwareGuard AI submodule (documentation only; don't implement).
 - `proyecto-personal/` — separate repo (submodule): Edge Clean Copilot (personal project).
 - `experiments/` — tracked side experiments (parallel LLM arcade prototypes); not part of the course pipeline.
@@ -43,12 +43,12 @@ Course repo for UCAB Applied Artificial Intelligence.
 - `proyecto-personal/` is `Jrgil20/edge-clean-copilot`. The checkout is on `main`; check `git -C proyecto-personal branch --show-current`. Don't switch branches or move the pointer unless asked.
 - `.agents/dev-ai-toolkit` is a second, tooling-only submodule.
 - Commit and push inside `proyecto-personal/` first, then commit the updated pointer in this repo (`chore(submodule): ...`).
-- `proyecto/` is a plain workspace folder; `proyecto-hardwareguard/` is a submodule (paused).
+- `proyecto/` is a submodule (`Jrgil20/devsecops-local`); commit and push inside it first, then update the pointer here. `proyecto-hardwareguard/` is a paused submodule.
 - No CI, lint or root build: verification is per subproject.
 
 ## Course project (`proyecto/`)
 
-Workspace for the six-pillar integrator; currently only `README.md` and `docs/requirements.md`. The HardwareGuard AI proposal is parked in `proyecto-hardwareguard/` as documentation only — don't implement it unless explicitly asked. Don't reuse the Edge Clean Copilot commands, ports, measurements or claims here.
+Chosen idea: Option 6 — DevSecOps Local, a 100 % local assistant for PR, architecture and error review on the DGX Spark. Foundational docs live in `proyecto/docs/` (Spanish): vision, scope, functional and non-functional requirements, features and suggested stack. The HardwareGuard AI proposal is parked in `proyecto-hardwareguard/` as documentation only — don't implement it unless explicitly asked. Don't reuse the Edge Clean Copilot commands, ports, measurements or claims here.
 
 ## Personal project (`proyecto-personal/`)
 
