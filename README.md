@@ -40,15 +40,17 @@ All content in `/docs`, `/proyecto`, and `/labs` follows **AI-first documentatio
 ```
 .
 ├── next-session.md       # Completed handoff: Spark evaluation run (2026-11-05)
-├── proyecto/             # Course project: six-pillar integrator
-├── proyecto-personal/    # Personal project: Edge Clean Copilot
+├── proyecto/                # Course project workspace (requirements only)
+├── proyecto-hardwareguard/  # Paused proposal: HardwareGuard AI (docs only)
+├── proyecto-personal/       # Personal project: Edge Clean Copilot
 ├── labs/                 # Logs, code, and submissions for hands-on labs
 └── docs/                 # Technical knowledge base (DGX Spark, CUDA, QLoRA, etc.)
 ```
 
 ### Sections
 
-- [**Course project (`/proyecto`)**](./proyecto/README.md): final integrator, six pillars, local assistant for a mechanic shop.
+- [**Course project (`/proyecto`)**](./proyecto/README.md): workspace for the six-pillar integrator; requirements only, idea pending.
+- [**Paused proposal (`/proyecto-hardwareguard`)**](./proyecto-hardwareguard/README.md): HardwareGuard AI, documentation only.
 - [**Personal project (`/proyecto-personal`)**](./proyecto-personal/README.md):
   - [Project Analysis & Assessment](./proyecto-personal/docs/project/project-analysis.md)
   - [Retrospective & Lessons Learned](./proyecto-personal/docs/project/retrospective.md)

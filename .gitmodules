@@ -5,7 +5,7 @@
 	path = proyecto-personal
 	url = https://github.com/Jrgil20/edge-clean-copilot.git
 	branch = main
-[submodule "proyecto"]
-	path = proyecto
+[submodule "proyecto-hardwareguard"]
+	path = proyecto-hardwareguard
 	url = https://github.com/Jrgil20/hardwareguard-ai.git
 	branch = main

@@ -9,7 +9,7 @@ Guidance for agents working in this repository.
 - `python3 proyecto-personal/status.py` — zero-dependency dashboard: dataset split, GGUF, CLI wiring, latest attributed benchmark. It never opens SSH.
 - `proyecto-personal/CLAUDE.md` — authoritative guide for the personal project (full command matrix, hexagonal rules, dataset/training/evaluation constraints). `proyecto-personal/` has no `AGENTS.md`, so OpenCode falls back to `CLAUDE.md`; read it before changing the submodule.
 - `labs/labN/AGENTS.md` (labs 3–5) — per-lab rules (fixed "today" date, deliverable paths, forbidden actions). Read before running lab code.
-- `proyecto/` — actual course project; start with `proyecto/README.md` and `proyecto/docs/`. Don't apply the Edge Clean Copilot rules there.
+- `proyecto/` — course project workspace; read `proyecto/README.md` and `proyecto/docs/requirements.md`. `proyecto-hardwareguard/` is a paused proposal (documentation only).
 - `next-session.md` — completed handoff (marked DONE 2026-11-05); historical, don't restart that work.
 - `proyecto-personal/odd/tasks/` — in-flight feature specs and task logs; read the relevant one before resuming.
 
@@ -25,7 +25,8 @@ Course repo for UCAB Applied Artificial Intelligence.
 
 - `docs/` — AI-first knowledge base: `playbook/` (product decisions, costs, privacy, hardening, evaluation, production), `dgx/`, `cuda/`, `qlora/`, plus model selection, cost routing, serving and prompt-caching guides.
 - `labs/` — seven labs: report `lab-0N.md` plus working dir `labN/` (`datos/`, `scripts/`, `salidas/`). Lab 3/4 gitignore `salidas/*`; lab 5 tracks html/json/md. Don't force-add ignored outputs.
-- `proyecto/` — actual course project: six-pillar integrator (docs in Spanish).
+- `proyecto/` — course project workspace: requirements only, idea pending.
+- `proyecto-hardwareguard/` — paused HardwareGuard AI submodule (documentation only; don't implement).
 - `proyecto-personal/` — separate repo (submodule): Edge Clean Copilot (personal project).
 - `experiments/` — tracked side experiments (parallel LLM arcade prototypes); not part of the course pipeline.
 - `scratch/` — gitignored throwaway.
@@ -42,12 +43,12 @@ Course repo for UCAB Applied Artificial Intelligence.
 - `proyecto-personal/` is `Jrgil20/edge-clean-copilot`. The checkout is on `main`; check `git -C proyecto-personal branch --show-current`. Don't switch branches or move the pointer unless asked.
 - `.agents/dev-ai-toolkit` is a second, tooling-only submodule.
 - Commit and push inside `proyecto-personal/` first, then commit the updated pointer in this repo (`chore(submodule): ...`).
-- `proyecto/` is a plain folder (not a submodule yet); its docs are the project source of truth.
+- `proyecto/` is a plain workspace folder; `proyecto-hardwareguard/` is a submodule (paused).
 - No CI, lint or root build: verification is per subproject.
 
 ## Course project (`proyecto/`)
 
-See `proyecto/README.md` and `proyecto/docs/`; the project maps the six required pillars to concrete Spark components. Don't reuse the Edge Clean Copilot commands, ports, measurements or claims here.
+Workspace for the six-pillar integrator; currently only `README.md` and `docs/requirements.md`. The HardwareGuard AI proposal is parked in `proyecto-hardwareguard/` as documentation only — don't implement it unless explicitly asked. Don't reuse the Edge Clean Copilot commands, ports, measurements or claims here.
 
 ## Personal project (`proyecto-personal/`)
 

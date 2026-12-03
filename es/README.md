@@ -40,15 +40,17 @@ Todo el contenido en `/docs`, `/proyecto` y `/labs` sigue principios de **docume
 ```
 .
 ├── next-session.md       # Handoff completado: corrida de evaluación en Spark (2026-11-05)
-├── proyecto/             # Proyecto de la materia: integrador de seis pilares
-├── proyecto-personal/    # Proyecto personal: Edge Clean Copilot
+├── proyecto/                # Espacio del proyecto de la materia (solo requisitos)
+├── proyecto-hardwareguard/  # Propuesta pausada: HardwareGuard AI (solo documentación)
+├── proyecto-personal/       # Proyecto personal: Edge Clean Copilot
 ├── labs/                 # Bitácoras, código y entregas de laboratorios prácticos
 └── docs/                 # Base de conocimiento técnico (DGX Spark, CUDA, QLoRA, etc.)
 ```
 
 ### Secciones
 
-- [**Proyecto de la materia (`/proyecto`)**](../proyecto/README.md): integrador final, seis pilares, asistente local para un taller mecánico.
+- [**Proyecto de la materia (`/proyecto`)**](../proyecto/README.md): espacio para el integrador de seis pilares; solo requisitos, idea pendiente.
+- [**Propuesta pausada (`/proyecto-hardwareguard`)**](../proyecto-hardwareguard/README.md): HardwareGuard AI, solo documentación.
 - [**Proyecto personal (`/proyecto-personal`)**](../proyecto-personal/es/README.md):
   - [Análisis y Evaluación del Proyecto](../proyecto-personal/es/docs/project/project-analysis.md)
   - [Retrospectiva y Lecciones Aprendidas](../proyecto-personal/es/docs/project/retrospective.md)
