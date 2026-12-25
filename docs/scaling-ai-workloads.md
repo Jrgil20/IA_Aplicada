@@ -18,10 +18,11 @@ Do not mix them: a training job scaling to the Spark says nothing about which mo
 | Environment | Use for | Not for |
 |-------------|---------|---------|
 | Laptop (CPU, mocks) | Development, unit tests, inference with the quantized GGUF (≈12 tok/s measured, i5-10310U) | Training, large batch evaluation |
-| DGX Spark (128 GB unified memory) | LoRA/QLoRA training, distillation, GGUF conversion, large-batch evals | Interactive edge latency targets |
+| Ephemeral Cloud GPU (Colab T4 / Kaggle, 15 GB VRAM) | LoRA (1.5B FP16) / QLoRA (4B NF4), GGUF `Q4_K_M` export, lightweight eval (`hybrid`) when Spark is unavailable | Multi-model full stacks (e.g. 9B router + VLM + reviewer simultaneously), sensitive data |
+| DGX Spark (128 GB unified memory) | Full multi-service stacks, bf16 LoRA bursts, distillation, GGUF conversion, large-batch evals | Interactive edge latency targets |
 | Cloud API | Frontier reasoning, burst capacity, no hardware to own | Sensitive data, offline operation |
 
-This is the "Cold Staging, Hot Burst" model: develop offline, burst to the Spark when the job needs it.
+This is the "Cold Staging, Hot Burst" model: develop offline, then burst to either the **DGX Spark** (when available) or an **ephemeral GPU notebook** (Google Colab T4 with Drive/HF persistence) for small-model training and GGUF export.
 
 ## 3. When to Scale Up
 
