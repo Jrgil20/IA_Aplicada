@@ -8,6 +8,7 @@ la API de OpenAI. Solo se usa la biblioteca estándar.
 from __future__ import annotations
 
 import json
+import os
 import re
 import urllib.error
 import urllib.request
@@ -15,8 +16,8 @@ from typing import Iterable
 
 from busqueda import Fragmento, normalizar
 
-URL_MODELO = "http://127.0.0.1:8080/v1/chat/completions"
-NOMBRE_MODELO = "qwen3-coder"
+URL_MODELO = os.environ.get("LLAMA_SERVER_URL", "http://127.0.0.1:8080/v1/chat/completions")
+NOMBRE_MODELO = os.environ.get("LLM_MODEL", "qwen3-coder")
 HOY = "2026-11-05"
 
 SISTEMA = f"""Eres el Asistente de Compras de Comercial Los Samanes, C.A. \
@@ -178,7 +179,7 @@ def _llamar_modelo(mensajes: list[dict], max_tokens: int = 380) -> str:
         raise RuntimeError(f"El modelo respondió con error {error.code}: {detalle}") from error
     except urllib.error.URLError as error:
         raise RuntimeError(
-            "No se pudo conectar con el modelo local en 127.0.0.1:8080. "
+            f"No se pudo conectar con el modelo local en {URL_MODELO}. "
             "Verifica que llama-server esté encendido."
         ) from error
     try:

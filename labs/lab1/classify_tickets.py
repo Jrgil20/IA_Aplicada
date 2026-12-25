@@ -7,14 +7,15 @@ Compatible with standard library (no pip dependencies required).
 
 import csv
 import json
+import os
 import re
 import urllib.request
 import urllib.error
 from collections import Counter
 
-API_URL = "http://localhost:8080/v1/chat/completions"
-CSV_FILE = "tickets_tramontana.csv"
-OUTPUT_FILE = "tickets_clasificados.json"
+API_URL = os.environ.get("LLAMA_SERVER_URL", "http://localhost:8080/v1/chat/completions")
+CSV_FILE = os.environ.get("TICKETS_CSV", "tickets_tramontana.csv")
+OUTPUT_FILE = os.environ.get("OUTPUT_JSON", "tickets_clasificados.json")
 
 SYSTEM_PROMPT = (
     "You are a specialized support ticket classifier for an enterprise logistics platform.\n"

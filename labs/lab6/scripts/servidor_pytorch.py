@@ -9,16 +9,29 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 PORT = int(os.environ.get('PORT', 8095))
-MODEL_PATH = '/home/ucab-spark1/Documents/lab6/salidas/modelo_fusionado'
+DEFAULT_LOCAL_MODEL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'salidas', 'modelo_fusionado')
+MODEL_PATH = os.environ.get(
+    'MODEL_PATH',
+    DEFAULT_LOCAL_MODEL if os.path.isdir(DEFAULT_LOCAL_MODEL) else '/home/ucab-spark1/Documents/lab6/salidas/modelo_fusionado'
+)
 
-print(f'[PYTORCH SERVER] Cargando modelo en GPU Blackwell desde {MODEL_PATH}...')
+if torch.cuda.is_available():
+    cc_major, _ = torch.cuda.get_device_capability(0)
+    use_bf16 = bool(torch.cuda.is_bf16_supported()) and cc_major >= 8
+    DTYPE = torch.bfloat16 if use_bf16 else torch.float16
+    DEVICE_MAP = 'cuda'
+else:
+    DTYPE = torch.float32
+    DEVICE_MAP = 'cpu'
+
+print(f'[PYTORCH SERVER] Cargando modelo desde {MODEL_PATH} (dtype={DTYPE}, device={DEVICE_MAP})...')
 tokenizer = AutoTokenizer.from_pretrained(MODEL_PATH)
 model = AutoModelForCausalLM.from_pretrained(
     MODEL_PATH,
-    torch_dtype=torch.bfloat16,
-    device_map='cuda'
+    torch_dtype=DTYPE,
+    device_map=DEVICE_MAP
 )
-print(f'[PYTORCH SERVER] Listo en GPU. Arrancando servidor en puerto {PORT}...')
+print(f'[PYTORCH SERVER] Listo. Arrancando servidor en puerto {PORT}...')
 
 HTML = '''<!DOCTYPE html>
 <html>
